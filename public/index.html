@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>At Alight | LED Bulbs & Lights</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">💡 At Alight</div>
+        <div class="cart-btn" onclick="toggleCart()">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            <div class="filter-section">
+                <h4>Category</h4>
+                <label><input type="checkbox"> LED Bulbs</label><br>
+                <label><input type="checkbox"> Battens</label><br>
+                <label><input type="checkbox"> Downlights</label>
+            </div>
+            <div class="filter-section">
+                <h4>Wattage</h4>
+                <label><input type="checkbox"> Upto 10W</label><br>
+                <label><input type="checkbox"> 11W - 20W</label>
+            </div>
+        </aside>
+
+        <main class="product-grid" id="product-grid">
+            </main>
+    </div>
+
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Complete Your Order</h2>
+            <div id="cart-items-list"></div>
+            
+            <div class="bill-details">
+                <p>Subtotal: <span id="bill-subtotal">₹0</span></p>
+                <p>Delivery Charge: <span>₹45</span></p>
+                <h3 style="color: #0056b3;">Grand Total: <span id="bill-total">₹0</span></h3>
+                <p style="color: green; font-size: 14px;">(Cash on Delivery Applicable)</p>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)">
+                <input type="text" id="c-name" placeholder="Full Name" required>
+                <input type="tel" id="c-phone" placeholder="Phone Number" required>
+                <textarea id="c-address" placeholder="Complete Delivery Address" required></textarea>
+                <button type="submit" class="place-order-btn">Place Order (COD)</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
